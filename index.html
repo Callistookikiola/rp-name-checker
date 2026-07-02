@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand City RP Name Checker</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#0f172a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:#1e293b;
+    width:90%;
+    max-width:420px;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    color:white;
+    box-shadow:0 0 20px rgba(0,0,0,.4);
+}
+
+h1{
+    margin-bottom:15px;
+}
+
+p{
+    color:#cbd5e1;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    margin-bottom:20px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+#result{
+    margin-top:20px;
+    font-size:18px;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Grand City RP Name Checker</h1>
+
+<p>Enter your RP name below.</p>
+
+<input
+type="text"
+id="name"
+placeholder="Example: John Smith">
+
+<button onclick="checkName()">Check Name</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function checkName(){
+
+let name=document.getElementById("name").value.trim();
+
+let result=document.getElementById("result");
+
+let regex=/^[A-Z][a-z]+ [A-Z][a-z]+$/;
+
+if(name===""){
+result.innerHTML="🟠 Please enter your name.";
+result.style.color="orange";
+return;
+}
+
+if(regex.test(name)){
+result.innerHTML="✅ Valid RP Name";
+result.style.color="#22c55e";
+}
+else{
+result.innerHTML="❌ Invalid RP Name<br><small>Use FirstName LastName (Example: John Smith)</small>";
+result.style.color="#ef4444";
+}
+
+}
+
+</script>
+
+</body>
+</html>
